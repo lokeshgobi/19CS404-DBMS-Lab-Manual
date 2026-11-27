@@ -38,123 +38,226 @@ DROP VIEW view_name;
 
 **Question 1**
 --
--- Paste Question 1 here
+Write a SQL query to Retrieve the names and cities of customers who have the same city as customers with IDs 3 and 7
+
+SAMPLE TABLE: customer
+
+name             type
+---------------  ---------------
+id               INTEGER
+name             TEXT
+city             TEXT
+email            TEXT
+phone            INTEGER
+For example:
+
+Result:
+name   city
+-----  ---------------
+Neha   Bangalore
+Rohit  Bangalore
+Manoj  Bangalore
+Vivek  Chandigarh
+
 
 ```sql
--- Paste your SQL code below for Question 1
+SELECT name, city
+FROM customer
+WHERE city IN (
+    SELECT city
+    FROM customer
+    WHERE id IN (3, 7)
+);
 ```
 
 **Output:**
+<img width="1331" height="576" alt="image" src="https://github.com/user-attachments/assets/b3a11b0f-1cab-4554-916e-f2645cc86e17" />
 
-![Output1](output.png)
 
 **Question 2**
 ---
--- Paste Question 2 here
+From the following tables, write a SQL query to find all the orders issued by the salesman 'Paul Adam'. Return ord_no, purch_amt, ord_date, customer_id and salesman_id.
+
+salesman table
+
+name             type
+---------------  ---------------
+salesman_id      numeric(5)
+name                 varchar(30)
+city                    varchar(15)
+commission       decimal(5,2)
+
+orders table
+
+name             type
+---------------  --------
+order_no         int
+purch_amt        real
+order_date       text
+customer_id      int
+salesman_id      int
+ 
+
+For example:
+
+Result
+ord_no      purch_amt   ord_date    customer_id  salesman_id
+----------  ----------  ----------  -----------  -----------
+70011       75.29       2012-08-17  3003         5007
+
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT o.ord_no,
+       o.purch_amt,
+       o.ord_date,
+       o.customer_id,
+       o.salesman_id
+FROM orders o
+JOIN salesman s
+ON o.salesman_id = s.salesman_id
+WHERE s.name = 'Paul Adam';
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1342" height="506" alt="image" src="https://github.com/user-attachments/assets/2c1802d6-1d8f-4157-9e6d-92304542afe9" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose salary is EQUAL TO $1500.
+
+Sample table: CUSTOMERS
+
+ID          NAME        AGE         ADDRESS     SALARY
+----------  ----------  ----------  ----------  ----------
+
+1          Ramesh     32              Ahmedabad     2000
+2          Khilan        25              Delhi                 1500
+3          Kaushik      23              Kota                  2000
+4          Chaitali       25             Mumbai            6500
+5          Hardik        27              Bhopal              8500
+6          Komal         22              Hyderabad       4500
+
+7           Muffy          24              Indore            10000
+
+ 
+ 
+
+For example:
+
+Result
+ID          NAME        AGE         ADDRESS     SALARY
+----------  ----------  ----------  ----------  ----------
+2           Khilan      25          Delhi       1500
+
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT *
+FROM CUSTOMERS
+WHERE SALARY = 1500;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1363" height="457" alt="image" src="https://github.com/user-attachments/assets/decd672c-bc65-4eea-957d-d228f3981928" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+From the following tables, write a SQL query to find all the orders generated in New York city. Return ord_no, purch_amt, ord_date, customer_id and salesman_id.
+
+SALESMAN TABLE
+
+name               type
+-----------        ----------
+salesman_id  numeric(5)
+name             varchar(30)
+city                 varchar(15)
+commission   decimal(5,2)
+
+ORDERS TABLE
+
+name            type
+----------      ----------
+ord_no          int
+purch_amt    real
+ord_date       text
+customer_id  int
+salesman_id  int
+
+For example:
+
+Result
+ord_no      purch_amt   ord_date    customer_id  salesman_id
+----------  ----------  ----------  -----------  -----------
+70002       65.26       2012-10-05  3002         5001
+70005       2400.6      2012-07-27  3007         5001
+70008       5760.0      2012-09-10  3002         5001
+70013       3045.6      2012-04-25  3002         5001
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT o.ord_no,
+       o.purch_amt,
+       o.ord_date,
+       o.customer_id,
+       o.salesman_id
+FROM orders o
+JOIN salesman s
+ON o.salesman_id = s.salesman_id
+WHERE s.city = 'New York';
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1346" height="607" alt="image" src="https://github.com/user-attachments/assets/4c3093ae-74a2-427c-a4b7-432bb034ed56" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+From the following tables write a SQL query to find salespeople who had more than one customer. Return salesman_id and name.
+
+salesman table
+
+name                 type
+---------------   ---------------
+salesman_id       numeric(5)
+name                  varchar(30)
+city                     varchar(15)
+commission       decimal(5,2)
+
+customer table
+
+name              type
+-----------       ----------
+customer_id   int
+cust_name     text
+city                text
+grade            int
+salesman_id  int
+
+For example:
+
+Result
+salesman_id  name
+-----------  ----------
+5001         James Hoog
+5002         Nail Knite
+
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT s.salesman_id, s.name
+FROM salesman s
+JOIN customer c
+ON s.salesman_id = c.salesman_id
+GROUP BY s.salesman_id, s.name
+HAVING COUNT(c.customer_id) > 1;
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="1335" height="607" alt="image" src="https://github.com/user-attachments/assets/8eb5cb74-c873-4428-aadd-99ffdce7f325" />
 
-**Question 6**
----
--- Paste Question 6 here
-
-```sql
--- Paste your SQL code below for Question 6
-```
-
-**Output:**
-
-![Output6](output.png)
-
-**Question 7**
----
--- Paste Question 7 here
-
-```sql
--- Paste your SQL code below for Question 7
-```
-
-**Output:**
-
-![Output7](output.png)
-
-**Question 8**
----
--- Paste Question 8 here
-
-```sql
--- Paste your SQL code below for Question 8
-```
-
-**Output:**
-
-![Output8](output.png)
-
-**Question 9**
----
--- Paste Question 9 here
-
-```sql
--- Paste your SQL code below for Question 9
-```
-
-**Output:**
-
-![Output9](output.png)
-
-**Question 10**
----
--- Paste Question 10 here
-
-```sql
--- Paste your SQL code below for Question 10
-```
-
-**Output:**
-
-![Output10](output.png)
 
 
 ## RESULT
