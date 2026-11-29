@@ -54,6 +54,7 @@ ON table1.column = table2.column;
 
 **Question 1**
 --
+```
 Write an SQL query to select the 'cust_name' column from the 'customer' table (aliased as 'c'), using a LEFT JOIN with the 'orders' table based on the 'customer_id' column.
 
 'customer' Table: (customer_id, cust_name, city, grade, salesman_id)
@@ -79,6 +80,7 @@ Geoff Cameron
 Geoff Cameron
 Julian Green
 Jozy Altidore
+```
 
 
 ```sql
@@ -95,6 +97,7 @@ ON c.customer_id = o.customer_id;
 
 **Question 2**
 ---
+```
 Write the SQL query that achieves the selection of the "name" column from the "salesman" table (aliased as "s"), the "cust_name," "city," "grade," and "salesman_id" columns from the "customer" table (aliased as "c"), with a left join on the "salesman_id" column.
 
 Customer Table: (customer_id, cust_name, city, grade, salesman_id)
@@ -114,7 +117,7 @@ Pit Alex         Brad Guzan       London           100              5005
 Mc Lyon          Fabian Johns     Paris            300              5006
 Paul Adam        Jozy Altidore    Moscow           200              5007
 Lauson Hen       Geoff Cameron    Berlin           100              5003
-
+```
 
 ```sql
 SELECT s.name, c.cust_name, c.city, c.grade, c.salesman_id
@@ -129,6 +132,7 @@ ON s.salesman_id = c.salesman_id;
 
 **Question 3**
 ---
+```
 Write the SQL query that accomplishes the selection of the first name from the "patients" table (aliased as "patient_name") and the first name from the "doctors" table (aliased as "doctor_name"), with an inner join on the "doctor_id" column and a condition filtering for patients with a non-null discharge date.
 
 PATIENTS TABLE:
@@ -157,7 +161,7 @@ Result
 patient_name     doctor_name
 ---------------  ---------------
 Bob              Emily
-
+```
 ```sql
 SELECT p.first_name AS patient_name,
        d.first_name AS doctor_name
