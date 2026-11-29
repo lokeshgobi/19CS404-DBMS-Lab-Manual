@@ -81,9 +81,9 @@ Geoff Cameron
 Julian Green
 Jozy Altidore
 ```
-
-
-```sql
+---
+## sql
+```
 SELECT c.cust_name
 FROM customer c
 LEFT JOIN orders o
@@ -118,8 +118,9 @@ Mc Lyon          Fabian Johns     Paris            300              5006
 Paul Adam        Jozy Altidore    Moscow           200              5007
 Lauson Hen       Geoff Cameron    Berlin           100              5003
 ```
-
-```sql
+---
+## sql
+```
 SELECT s.name, c.cust_name, c.city, c.grade, c.salesman_id
 FROM salesman s
 LEFT JOIN customer c
@@ -162,7 +163,9 @@ patient_name     doctor_name
 ---------------  ---------------
 Bob              Emily
 ```
-```sql
+---
+## sql
+```
 SELECT p.first_name AS patient_name,
        d.first_name AS doctor_name
 FROM patients p
@@ -215,8 +218,9 @@ Pit Alex         Julian Green     London
 Mc Lyon          Fabian Johns     Paris
 
 ```
-
-```sql
+---
+## sql
+```
 SELECT s.name AS Salesman, c.cust_name, c.city
 FROM salesman s
 JOIN customer c
@@ -265,8 +269,9 @@ Graham Zusi      California       Nail Knite       Paris            0.13
 Julian Green     London           Nail Knite       Paris            0.13
 Jozy Altidore    Moscow           Paul Adam        Rome             0.13
 ```
-
-```sql
+---
+## sql
+```
 SELECT c.cust_name AS "Customer Name",
        c.city,
        s.name AS Salesman,
